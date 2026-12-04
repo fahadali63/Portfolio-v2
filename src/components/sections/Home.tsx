@@ -3,7 +3,7 @@ import { organisations, projects } from "@content/index.ts";
 import { hasMedia } from "@content/media.ts";
 import { home } from "@content/pages.ts";
 import { site } from "@content/site.ts";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { ShortcutStroke } from "@/components/Brand";
 import { CopyButton } from "@/components/CopyButton";
 import { Img } from "@/components/Img";
@@ -23,7 +23,7 @@ export function Intro() {
         </h1>
         <ShortcutStroke width={300} thickness={14} className="intro__stroke" />
         <p className="intro__lead">{home.lead}</p>
-        <p className="btn-row">
+        <p className="btn-row wide-only">
           <a className="btn btn--primary" href="#choose">
             {home.prompt} <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
           </a>
@@ -58,10 +58,12 @@ export function Chooser() {
           </span>
           <span className="choice__title">{planning.label}</span>
           <span className="choice__line">{planning.short}</span>
+          <span className="choice__brief phone-only">{planning.brief.replace("{projects}", String(projects.length))}</span>
           <span className="choice__cta">
             {planning.cta} <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </span>
         </span>
+        <ChevronRight className="choice__chev phone-only" size={18} strokeWidth={2} aria-hidden="true" />
       </a>
       <a href={business.href} className="choice choice--business" data-track="business">
         <span className="choice__media choice__media--type" aria-hidden="true">
@@ -69,17 +71,25 @@ export function Chooser() {
             <span key={o.slug}>{o.name}</span>
           ))}
         </span>
+        <span className="choice__tile phone-only" aria-hidden="true">
+          B2B
+        </span>
         <span className="choice__body">
           <span className="eyebrow">
             <span className="track-dot" aria-hidden="true" /> B2B services · lead to signed scope
           </span>
           <span className="choice__title">{business.label}</span>
           <span className="choice__line">{business.short}</span>
+          <span className="choice__brief phone-only">{business.brief}</span>
           <span className="choice__cta">
             {business.cta} <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </span>
         </span>
+        <ChevronRight className="choice__chev phone-only" size={18} strokeWidth={2} aria-hidden="true" />
       </a>
+      <div className="chooser__contact phone-only">
+        <MailCta block />
+      </div>
     </section>
   );
 }

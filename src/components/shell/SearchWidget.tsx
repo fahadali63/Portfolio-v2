@@ -10,7 +10,9 @@ export function SearchWidget() {
   return (
     <button type="button" className="search-widget" onClick={openCommandPalette} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
       <Search size={16} strokeWidth={1.5} aria-hidden="true" />
-      <span className="search-widget__text">Search</span>
+      <span className="search-widget__text">
+        Search<span className="search-widget__more"> projects and pages</span>
+      </span>
       <span className="search-widget__keys" aria-hidden="true">
         <kbd className="kbd">{mac ? "⌘" : "Ctrl"}</kbd>
         <kbd className="kbd">K</kbd>

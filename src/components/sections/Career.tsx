@@ -4,7 +4,7 @@ import { careerPages } from "@content/pages.ts";
 import type { Track } from "@content/schema.ts";
 import { site } from "@content/site.ts";
 import { businessSkills, planningSkills } from "@content/skills.ts";
-import { ArrowRight, Download, Plus } from "lucide-react";
+import { ArrowRight, Download, Mail, Plus } from "lucide-react";
 import { Block, noDot, TitleBlock } from "@/components/Sheet";
 import { NavIcon } from "@/components/shell/NavIcon";
 import { sheetFor, type NavIcon as IconName } from "@/components/shell/nav";
@@ -25,16 +25,17 @@ export function Career({ track }: { track: Track }) {
   const roles = rolesFor(track);
   const latest = [...roles].sort((a, b) => (a.end === "present" ? -1 : b.end === "present" ? 1 : 0))[0];
   const skills = track === "planning" ? planningSkills : businessSkills;
+  const business = track === "business" ? careerPages.business : null;
   const code = sheetFor(track === "planning" ? "/planning" : "/business").code;
 
-  const numbers =
+  const numbers: { value: string; label: string; note: string; short?: { label: string; note: string } }[] =
     track === "planning"
       ? [
           ...homeHighlights.filter((m) => m.track === "planning").map((m) => ({ value: m.value, label: m.label, note: m.qualifier })),
           { value: String(projects.length), label: "Projects in the portfolio", note: "Master plans, urban design, GIS and CAD" },
           { value: String(roles.length), label: "Planning and GIS roles", note: "Public sector, consultants and a developer" },
         ]
-      : businessMetrics.map((m) => ({ value: m.value, label: m.label, note: m.qualifier }));
+      : businessMetrics.map((m) => ({ value: m.value, label: m.label, note: m.qualifier, short: careerPages.business.phoneFigures[m.slug as keyof typeof careerPages.business.phoneFigures] }));
 
   const evidence: Evidence[] =
     track === "planning"
@@ -54,11 +55,20 @@ export function Career({ track }: { track: Track }) {
       <TitleBlock
         code={code}
         track={track}
+        eyebrow={
+          business ? (
+            <>
+              {business.label}
+              <span className="phone-only"> · {site.availabilityShort}</span>
+            </>
+          ) : undefined
+        }
         title={noDot(t.headline)}
         lead={
           <>
-            <p className="hero__role">{t.title}</p>
-            <p>{t.summary.split(". ")[0]}.</p>
+            <p className={business ? "hero__role wide-only" : "hero__role"}>{t.title}</p>
+            <p className={business ? "wide-only" : undefined}>{t.summary.split(". ")[0]}.</p>
+            {business && <p className="phone-only">{business.phoneSummary}</p>}
           </>
         }
         meta={latest ? [{ label: latest.end === "present" ? "Now" : "Latest", value: `${latest.title}, ${latest.orgName.split(" — ")[0]}` }] : []}
@@ -77,14 +87,52 @@ export function Career({ track }: { track: Track }) {
       <section className="figures" aria-label={page.numbersTitle} data-track={track}>
         {numbers.map((n) => (
           <div key={n.label} className="figure">
-            <p className="figure__label">{n.label}</p>
+            <p className="figure__label">
+              {n.short ? (
+                <>
+                  <span className="wide-only">{n.label}</span>
+                  <span className="phone-only">{n.short.label}</span>
+                </>
+              ) : (
+                n.label
+              )}
+            </p>
             <p className="figure__value">{n.value}</p>
-            <p className="figure__note">{n.note}</p>
+            <p className="figure__note">
+              {n.short ? (
+                <>
+                  <span className="wide-only">{n.note}</span>
+                  <span className="phone-only">{n.short.note}</span>
+                </>
+              ) : (
+                n.note
+              )}
+            </p>
           </div>
         ))}
       </section>
 
+      {business && latest && (
+        <div className="phone-next phone-only">
+          <p className="phone-next__row">
+            <span className="phone-next__label">{latest.end === "present" ? "Now" : "Latest"}</span>
+            <span>
+              {latest.title}, {latest.orgName.replace(/ — .*/, "").replace(" Engineering Services", "")}
+            </span>
+          </p>
+          <a className="phone-next__row phone-next__link" href={page.proof.href}>
+            {page.proof.label}
+            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+          </a>
+        </div>
+      )}
+
       <Block id="expertise" title={page.expertiseTitle} track={track}>
+        {business && (
+          <p className="phone-summary phone-only">
+            <strong>{t.title}.</strong> {t.summary}
+          </p>
+        )}
         <ol className="expertise">
           {skills.expertise.map((e, i) => (
             <li key={e.title}>
@@ -172,6 +220,17 @@ export function Career({ track }: { track: Track }) {
       {track === "business" && <Recognition track="business" id="awards" />}
 
       <ContactStrip title={t.closing} />
+
+      {business && (
+        <div className="actionbar phone-only">
+          <a className="btn btn--primary" href={resume.file} download={resume.download}>
+            <Download size={17} strokeWidth={2} aria-hidden="true" /> Download résumé (PDF)
+          </a>
+          <a className="icon-btn" href={`mailto:${contact.email}`} aria-label="Email Fahad">
+            <Mail size={19} strokeWidth={1.5} aria-hidden="true" />
+          </a>
+        </div>
+      )}
     </>
   );
 }

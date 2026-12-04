@@ -4,7 +4,7 @@
 
 export const home = {
   title: "Fahad Ali",
-  lead: "Town planning and GIS on one side, B2B business development on the other. Pick the one you are hiring for.",
+  lead: "Town planning and GIS on one side, B2B business development on the other.",
   prompt: "Choose a profile",
   careers: [
     {
@@ -13,6 +13,7 @@ export const home = {
       code: "P-01",
       short: "Master plans, cadastral GIS and planning research",
       label: "Urban planning and GIS",
+      brief: "{projects} projects, master plans and cadastral GIS",
       line: "Master plans, cadastral GIS and planning research, from fieldwork for a district master plan to leading a province-wide digitization team",
       inside: ["Experience at The Spatio, LDA and on a NESPAK master plan", "{projects} projects with every drawing sheet", "Research reports, certificates and letters"],
       cta: "Open the planning profile",
@@ -23,6 +24,7 @@ export const home = {
       code: "B-01",
       short: "Lead generation, proposals and closing for B2B services",
       label: "Business development",
+      brief: "Lead generation, proposals and closing",
       line: "Lead generation, discovery calls, proposals and closing for B2B services, through to delivery hand-over",
       inside: ["Experience at Innotec and Ideas Animation Studio", "Revenue against monthly targets, Jul – Dec 2025", "Enterprise wins, client names withheld"],
       cta: "Open the business profile",
@@ -55,6 +57,15 @@ export const careerPages = {
     expertiseTitle: "What I own in the sales cycle",
     experienceTitle: "Business development experience",
     deeperTitle: "The evidence",
+    /** Phones: one sentence in place of the long summary (kept further down the page). */
+    phoneSummary: "I own the B2B cycle from sourcing leads to delivery hand-over.",
+    /** Phones: short words for the 2 x 2 figures, keyed by the metric in metrics.ts. */
+    phoneFigures: {
+      "bd-projects-closed": { label: "Projects closed", note: "Ideas Animation Studio" },
+      "bd-oct-conversion": { label: "Meeting conversion", note: "October 2025" },
+      "bd-overall-conversion": { label: "Overall conversion", note: "Client meetings" },
+      "bd-best-month": { label: "Best month vs. target", note: "$11,055 on $8,000" },
+    },
   },
 } as const;
 
