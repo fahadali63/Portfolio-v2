@@ -160,6 +160,23 @@ export const Engagement = z.object({
 });
 export type Engagement = z.infer<typeof Engagement>;
 
+export const Contribution = z.object({
+  slug,
+  group: z.enum(["planning", "everyday"]),
+  title: z.string(),
+  summary: z.string(),
+  /** Who else worked on it, or whose research it supports */
+  credit: z.string().optional(),
+  platforms: z.string(),
+  tech: z.array(z.string()),
+  /** 1200 x 750 screenshot */
+  image: mediaId,
+  imageAlt: z.string().min(10, "describe what the screenshot shows"),
+  links: z.array(z.object({ kind: z.enum(["live", "download", "code"]), label: z.string(), url: z.string().url() })).min(1),
+  ...Provenance,
+});
+export type Contribution = z.infer<typeof Contribution>;
+
 export const Environment = z.object({
   /** "*" = every route without its own photo */
   route: z.string(),

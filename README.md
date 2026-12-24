@@ -1,8 +1,12 @@
-# Fahad Ali — Portfolio (v5)
+# Fahad Ali — Portfolio (v7)
 
 A portfolio split by career, built with Next.js and exported to plain HTML.
-Design: frosted-glass panels over a dark page with slow warm glows, a left rail for navigation and a
-Ctrl K / ⌘ K quick-actions modal. Colours and glass settings are the tokens at the top of `src/app/glass.css`.
+Design: the Fahad Ali brand kit, "The Shortcut" (github.com/fahadali63/fahadbrandkit). Night Ink page by default
+with Lahore Mustard as the accent, a Mustard theme with ink buttons, Signal Red used once per page as the shortcut
+stroke under the headline, Bricolage Grotesque for headlines and Instrument Sans for text. Colours, type and motion
+are the tokens at the top of `src/app/brand.css`; the logo files are in `public/brand/`; the hero and section
+building blocks are in `src/components/Sheet.tsx` and the logo and stroke in `src/components/Brand.tsx`.
+The previous design is kept in `archive/v6-drawing-sheet/` (see `archive/README.md`).
 
 | Route | Page |
 |---|---|
@@ -11,6 +15,7 @@ Ctrl K / ⌘ K quick-actions modal. Colours and glass settings are the tokens at
 | `/portfolio`, `/research`, `/certificates` | Urban planning proof |
 | `/results`, `/engagements` | Business development proof |
 | `/work/<slug>` | One page per project, with every drawing sheet |
+| `/contributions` | Apps and tools built, with their links |
 | `/about`, `/worked-with`, `/contact`, `/experience` | Shared pages |
 
 The old addresses `/urban-planning` and `/business-development` redirect to the career pages (`netlify.toml`).
@@ -56,6 +61,7 @@ src/components/    header, footer and one file per home-page section
 - **Add a project:** add its images under `public/media/projects/<slug>/` and to `content/data/media.generated.json`,
   then copy one object in `content/data/projects.ts`. Add it to `scripts/make-cards.mjs` and run it for a trimmed card image,
   and place it in a row of `ROWS` in `src/components/sections/Work.tsx` (unplaced projects are added in pairs at the end).
+- **Add an app:** follow the note at the top of `content/data/contributions.ts`.
 - **Portfolio grid:** each row's cards take widths in proportion to their images, so every image is shown whole at one shared
   height. Two or three per row works best; a portrait sheet pairs well with a landscape one.
 - **Current role:** in `content/data/experience.ts`, give the old role an end month and add the new one with `end: "present"`.

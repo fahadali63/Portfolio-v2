@@ -1,6 +1,7 @@
 // The one place pages read content from. Anything unverified or still containing "TODO" is left out,
 // in development and in the built site alike.
 import { certifications as allCertifications } from "./certifications.ts";
+import { contributions as allContributions } from "./contributions.ts";
 import { engagements as allEngagements } from "./engagements.ts";
 import { organisations, roles as allRoles } from "./experience.ts";
 import { attainment, businessMetrics as allBusinessMetrics, homeHighlights as allHighlights } from "./metrics.ts";
@@ -25,6 +26,7 @@ export const roles = publish(allRoles);
 export const projects = publish(allProjects);
 export const research = publish(allResearch);
 export const certifications = publish(allCertifications);
+export const contributions = publish(allContributions);
 export const engagements = publish(allEngagements);
 export const homeHighlights = publish(allHighlights);
 export const businessMetrics = publish(allBusinessMetrics);

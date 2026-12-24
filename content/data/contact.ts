@@ -8,8 +8,10 @@ export const contact = {
   email: "mfahadali9463@gmail.com",
   phone: "+92 333 628 1594",
   phoneHref: "tel:+923336281594",
-  linkedin: "https://www.linkedin.com/in/fahad-ali-230854280",
-  linkedinLabel: "linkedin.com/in/fahad-ali-230854280",
+  linkedin: "https://www.linkedin.com/in/fahadali63",
+  linkedinLabel: "linkedin.com/in/fahadali63",
+  github: "https://github.com/fahadali63",
+  githubLabel: "github.com/fahadali63",
   location: "Lahore, Pakistan",
 
   whatsapp: "https://api.whatsapp.com/send/?phone=923336281594",
