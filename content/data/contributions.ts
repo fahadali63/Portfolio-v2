@@ -19,7 +19,7 @@ export const contributions = defineList("contributions.ts", Contribution, [
     image: "apps/fpro-tools",
     imageAlt: "FPro GIS with the districts of Punjab coloured by literacy rate",
     links: [
-      { kind: "live", label: "fprotools.netlify.app", url: "https://fprotools.netlify.app" },
+      { kind: "live", label: "fprotools.vercel.app", url: "https://fprotools.vercel.app/" },
       { kind: "code", label: "GitHub", url: "https://github.com/fahadali63/planningtools" },
     ],
     source: "github:fahadali63/planningtools README",
@@ -36,7 +36,7 @@ export const contributions = defineList("contributions.ts", Contribution, [
     image: "apps/naqsha",
     imageAlt: "Naqsha optimizer with a housing scheme plan, goal sliders and the result after edits",
     links: [
-      { kind: "live", label: "fpronaqsha.vercel.app", url: "https://fpronaqsha.vercel.app/app" },
+      { kind: "live", label: "fpronaqsha.vercel.app", url: "https://fpronaqsha.vercel.app/" },
       { kind: "download", label: "Download page", url: "https://github.com/fahadali63/naqsha-download" },
     ],
     source: "github:fahadali63/naqsha-download README",
@@ -51,7 +51,10 @@ export const contributions = defineList("contributions.ts", Contribution, [
     tech: ["PostGIS"],
     image: "apps/fpro-master-planning",
     imageAlt: "Overview of a sample town with its growth map, checks and sector progress",
-    links: [{ kind: "download", label: "Download page", url: "https://github.com/fahadali63/fpro-master-planning-download" }],
+    links: [
+      { kind: "live", label: "fpromp.vercel.app", url: "https://fpromp.vercel.app/" },
+      { kind: "download", label: "Download page", url: "https://github.com/fahadali63/fpro-master-planning-download" },
+    ],
     source: "github:fahadali63/fpro-master-planning-download README",
     verified: true,
   },
@@ -65,7 +68,7 @@ export const contributions = defineList("contributions.ts", Contribution, [
     image: "apps/pinboard",
     imageAlt: "Pinboard on a computer and a phone, with the line Every to-do, one calm board",
     links: [
-      { kind: "live", label: "pinboardai.vercel.app", url: "https://pinboardai.vercel.app" },
+      { kind: "live", label: "pinboardai.vercel.app", url: "https://pinboardai.vercel.app/app/" },
       { kind: "code", label: "GitHub", url: "https://github.com/fahadali63/pinboard" },
     ],
     source: "github:fahadali63/pinboard README",
@@ -80,7 +83,10 @@ export const contributions = defineList("contributions.ts", Contribution, [
     tech: ["C#", ".NET"],
     image: "apps/recast",
     imageAlt: "Recast on a computer and a phone, showing the formats a file can become",
-    links: [{ kind: "code", label: "GitHub", url: "https://github.com/fahadali63/tools" }],
+    links: [
+      { kind: "live", label: "tryrecast.vercel.app", url: "https://tryrecast.vercel.app/" },
+      { kind: "code", label: "GitHub", url: "https://github.com/fahadali63/tools" },
+    ],
     source: "github:fahadali63/tools README",
     verified: true,
   },
@@ -106,7 +112,10 @@ export const contributions = defineList("contributions.ts", Contribution, [
     tech: ["TypeScript", "Svelte"],
     image: "apps/uet-records",
     imageAlt: "UET Records overview page with made-up data: CGPA, classes and marks by course",
-    links: [{ kind: "code", label: "GitHub", url: "https://github.com/fahadali63/UET-Records" }],
+    links: [
+      { kind: "live", label: "uet-records.vercel.app", url: "https://uet-records.vercel.app/" },
+      { kind: "code", label: "GitHub", url: "https://github.com/fahadali63/UET-Records" },
+    ],
     source: "github:fahadali63/UET-Records README",
     verified: true,
   },
