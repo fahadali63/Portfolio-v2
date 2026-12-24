@@ -2,8 +2,11 @@
 // Copy is verbatim from the v1 site (fahadalicv.netlify.app) unless marked "new in v2".
 
 export const site = {
-  /** Change this when a custom domain is added (used for canonical, Open Graph, sitemap). */
-  domain: "https://fahadalicv.netlify.app",
+  /**
+   * Used for canonical links, Open Graph and the sitemap. On Vercel it is the project's own production address,
+   * filled in at build time; elsewhere the Netlify one. For a custom domain on Netlify, change the address here.
+   */
+  domain: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://fahadalicv.netlify.app",
   name: "Fahad Ali",
   firstName: "Fahad",
   positioning: "Town Planner & GIS Specialist · Business Development",

@@ -18,7 +18,7 @@ The previous design is kept in `archive/v6-drawing-sheet/` (see `archive/README.
 | `/contributions` | Apps and tools built, with their links |
 | `/about`, `/worked-with`, `/contact`, `/experience` | Shared pages |
 
-The old addresses `/urban-planning` and `/business-development` redirect to the career pages (`netlify.toml`).
+The old addresses `/urban-planning` and `/business-development` redirect to the career pages (`vercel.json`, `netlify.toml`).
 The menu lives in `src/components/shell/nav.ts`; the home, career and About wording in `content/data/pages.ts`;
 company websites in `content/data/experience.ts`; résumé PDFs in `public/resume/`.
 
@@ -68,5 +68,6 @@ src/components/    header, footer and one file per home-page section
 
 ## Deploying
 
-Netlify reads `netlify.toml` (build `npm run build`, publish `out`). For a custom domain, change `domain` in
+Vercel reads `vercel.json` and Netlify reads `netlify.toml` (both: build `npm run build`, publish `out`); keep their
+redirects and headers the same. On Vercel the site address is set by itself. For a custom domain on Netlify, change `domain` in
 `content/data/site.ts` and rebuild.
