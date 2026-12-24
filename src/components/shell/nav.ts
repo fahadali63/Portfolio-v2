@@ -2,7 +2,7 @@
 // development. The code is the site's signature: it appears in the menu, on each page's title block and
 // in quick search. Groups follow the order a recruiter works in: who is this, then the career they are
 // hiring for (overview, then proof, then credentials), then everything else.
-export type NavIcon = "home" | "user" | "compass" | "map" | "book" | "award" | "briefcase" | "chart" | "handshake" | "building" | "mail" | "timeline";
+export type NavIcon = "home" | "user" | "compass" | "map" | "book" | "award" | "briefcase" | "chart" | "handshake" | "building" | "mail" | "timeline" | "apps";
 export type NavLeaf = { href: string; label: string; icon: NavIcon; code: string; hint?: string };
 export type NavGroup = { id: string; label: string; track?: "planning" | "business"; items: NavLeaf[] };
 
@@ -13,6 +13,7 @@ export const nav: NavGroup[] = [
     items: [
       { href: "/", label: "Home", icon: "home", code: "G-01", hint: "Choose a career" },
       { href: "/about", label: "About", icon: "user", code: "G-02", hint: "Who Fahad is" },
+      { href: "/contributions", label: "Contributions", icon: "apps", code: "G-06", hint: "Apps and tools built" },
     ],
   },
   {
@@ -42,7 +43,7 @@ export const nav: NavGroup[] = [
     items: [
       { href: "/experience", label: "All experience", icon: "timeline", code: "G-03", hint: "Both careers, one list" },
       { href: "/worked-with", label: "Worked with", icon: "building", code: "G-04", hint: "Organisations and links" },
-      { href: "/contact", label: "Contact", icon: "mail", code: "G-05", hint: "Email, phone, LinkedIn" },
+      { href: "/contact", label: "Contact", icon: "mail", code: "G-05", hint: "Email, phone, LinkedIn, GitHub" },
     ],
   },
 ];

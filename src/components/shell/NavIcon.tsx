@@ -1,4 +1,4 @@
-import { Award, BookOpen, BriefcaseBusiness, Building2, ChartNoAxesColumn, Compass, Handshake, House, ListTree, Mail, Map, UserRound, type LucideIcon } from "lucide-react";
+import { AppWindow, Award, BookOpen, BriefcaseBusiness, Building2, ChartNoAxesColumn, Compass, Handshake, House, ListTree, Mail, Map, UserRound, type LucideIcon } from "lucide-react";
 import type { NavIcon as Name } from "./nav";
 
 const icons: Record<Name, LucideIcon> = {
@@ -14,6 +14,7 @@ const icons: Record<Name, LucideIcon> = {
   building: Building2,
   mail: Mail,
   timeline: ListTree,
+  apps: AppWindow,
 };
 
 /** One set, one size, one stroke everywhere. */

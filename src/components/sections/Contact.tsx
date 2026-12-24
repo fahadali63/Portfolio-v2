@@ -15,6 +15,7 @@ export function Contact() {
     { label: "Phone", value: contact.phone, href: contact.phoneHref, copy: contact.phone },
     { label: "WhatsApp", value: contact.whatsappLabel, href: contact.whatsapp, external: true },
     { label: "LinkedIn", value: contact.linkedinLabel, href: contact.linkedin, external: true },
+    { label: "GitHub", value: contact.githubLabel, href: contact.github, external: true },
     { label: "Instagram", value: contact.instagramLabel, href: contact.instagram, external: true },
   ];
   return (

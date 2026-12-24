@@ -45,7 +45,7 @@ const personJsonLd = {
   address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   worksFor: { "@type": "Organization", name: "Innotec Engineering Services" },
-  sameAs: [contact.linkedin, contact.instagram],
+  sameAs: [contact.linkedin, contact.github, contact.instagram],
 };
 
 /** Everything the quick-actions modal can do, in the order people need it. */
@@ -74,6 +74,7 @@ const commands: Command[] = [
   { id: "copy-email", group: "Actions", label: "Copy email address", hint: contact.email, keywords: "mail contact", icon: "copy", copy: contact.email },
   { id: "send-email", group: "Actions", label: "Write an email", keywords: "mail contact hire", icon: "mail", href: `mailto:${contact.email}` },
   { id: "linkedin", group: "Actions", label: "Open LinkedIn", keywords: "profile social", icon: "external", href: contact.linkedin, external: true },
+  { id: "github", group: "Actions", label: "Open GitHub", keywords: "code apps repositories", icon: "external", href: contact.github, external: true },
   { id: "whatsapp", group: "Actions", label: "Message on WhatsApp", keywords: "phone chat", icon: "chat", href: contact.whatsapp, external: true },
   { id: "theme", group: "Actions", label: "Switch light or dark appearance", keywords: "theme mode", icon: "theme", theme: true },
   ...projects.map((p): Command => ({

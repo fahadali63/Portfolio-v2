@@ -1,4 +1,46 @@
 {
+  "apps/fpro-master-planning": {
+    "src": "/media/apps/fpro-master-planning.webp",
+    "avif": "/media/apps/fpro-master-planning.avif",
+    "width": 1200,
+    "height": 750
+  },
+  "apps/fpro-tools": {
+    "src": "/media/apps/fpro-tools.webp",
+    "avif": "/media/apps/fpro-tools.avif",
+    "width": 1200,
+    "height": 750
+  },
+  "apps/naqsha": {
+    "src": "/media/apps/naqsha.webp",
+    "avif": "/media/apps/naqsha.avif",
+    "width": 1200,
+    "height": 750
+  },
+  "apps/pinboard": {
+    "src": "/media/apps/pinboard.webp",
+    "avif": "/media/apps/pinboard.avif",
+    "width": 1200,
+    "height": 750
+  },
+  "apps/recast": {
+    "src": "/media/apps/recast.webp",
+    "avif": "/media/apps/recast.avif",
+    "width": 1200,
+    "height": 750
+  },
+  "apps/stillwater": {
+    "src": "/media/apps/stillwater.webp",
+    "avif": "/media/apps/stillwater.avif",
+    "width": 1200,
+    "height": 750
+  },
+  "apps/uet-records": {
+    "src": "/media/apps/uet-records.webp",
+    "avif": "/media/apps/uet-records.avif",
+    "width": 1200,
+    "height": 750
+  },
   "certificates/ipp-seminar": {
     "src": "/media/certificates/ipp-seminar.webp",
     "avif": "/media/certificates/ipp-seminar.avif",

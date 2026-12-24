@@ -13,6 +13,7 @@ export function Footer() {
     { href: `mailto:${contact.email}`, label: contact.email },
     { href: contact.phoneHref, label: contact.phone },
     { href: contact.linkedin, label: "LinkedIn", ext: true },
+    { href: contact.github, label: "GitHub", ext: true },
     { href: contact.whatsapp, label: "WhatsApp", ext: true },
     { href: contact.instagram, label: "Instagram", ext: true },
   ];

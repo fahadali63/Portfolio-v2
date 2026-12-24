@@ -15,6 +15,7 @@ The previous design is kept in `archive/v6-drawing-sheet/` (see `archive/README.
 | `/portfolio`, `/research`, `/certificates` | Urban planning proof |
 | `/results`, `/engagements` | Business development proof |
 | `/work/<slug>` | One page per project, with every drawing sheet |
+| `/contributions` | Apps and tools built, with their links |
 | `/about`, `/worked-with`, `/contact`, `/experience` | Shared pages |
 
 The old addresses `/urban-planning` and `/business-development` redirect to the career pages (`netlify.toml`).
@@ -60,6 +61,7 @@ src/components/    header, footer and one file per home-page section
 - **Add a project:** add its images under `public/media/projects/<slug>/` and to `content/data/media.generated.json`,
   then copy one object in `content/data/projects.ts`. Add it to `scripts/make-cards.mjs` and run it for a trimmed card image,
   and place it in a row of `ROWS` in `src/components/sections/Work.tsx` (unplaced projects are added in pairs at the end).
+- **Add an app:** follow the note at the top of `content/data/contributions.ts`.
 - **Portfolio grid:** each row's cards take widths in proportion to their images, so every image is shown whole at one shared
   height. Two or three per row works best; a portrait sheet pairs well with a landscape one.
 - **Current role:** in `content/data/experience.ts`, give the old role an end month and add the new one with `end: "present"`.
